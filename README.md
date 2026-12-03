@@ -79,3 +79,9 @@ Logs are in the `logs` folder. Tokens and passwords are never written to them.
 This is an independent fan project. It is not affiliated with or endorsed by Riot Games, Twitch or the OBS Project.
 VALORANT is a trademark of Riot Games, Inc. Use it at your own risk and check each service's current rules.
 <!-- TODO before making this repo public: paste the exact notice required by section 6 of https://www.riotgames.com/en/legal -->
+
+## License and artwork
+
+KingNibbles created VPB's app icon. The [MIT license](LICENSE) covers VPB's original code and icon. Third-party components retain their own licenses.
+
+KingNibbles captured the VALORANT screenshots used for detection templates. The MIT license grants no rights to Riot Games' artwork or other game content shown in those images. See [Riot's policy](https://www.riotgames.com/en/legal). Riot Games does not endorse or sponsor VPB.

@@ -33,6 +33,7 @@ xcopy /e /i /y templates\defaults dist\VPB\templates\defaults >nul
 if not exist dist\VPB\assets mkdir dist\VPB\assets
 copy /y assets\icon.ico dist\VPB\assets\ >nul
 xcopy /e /i /y docs dist\VPB\docs >nul
+copy /y LICENSE dist\VPB\LICENSE >nul || goto :err
 copy /y README.md dist\VPB\README.md >nul
 copy /y .env.example dist\VPB\.env.example >nul
 powershell -NoProfile -Command "Compress-Archive -Path dist\VPB\* -DestinationPath dist\VPB-windows.zip -Force" || goto :err
