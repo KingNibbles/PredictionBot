@@ -1,0 +1,23 @@
+name: Windows ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .\build.bat
+      - run: |
+          Expand-Archive dist/VPB-windows.zip verify
+          if (!(Test-Path verify/VPB.exe)) { throw "Missing executable" }
+          if ((Get-FileHash verify/LICENSE).Hash -ne (Get-FileHash LICENSE).Hash) { throw "License mismatch" }
